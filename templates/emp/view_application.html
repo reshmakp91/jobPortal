@@ -1,0 +1,86 @@
+{% extends "emp/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mb-5" style="margin-top:120px; max-width:900px;">
+    {% for message in messages %}
+            <div class="h5 alert alert-warning mx-auto text-center mt-4" style=" max-width: 500px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    <h3 class="mb-4 font-weight-semibold d-lg-block d-none">
+         Application - {{ application.job.designation }} 
+    </h3>
+    <h5 class="mb-4 font-weight-semibold d-block d-lg-none text-center">
+         Application - {{ application.job.designation }} 
+    </h5>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                    {% if application.candidate.profile_pic %}
+                        <img src="{{ application.candidate.profile_pic.url }}" alt="Profile picture" class="img-fluid rounded-circle shadow" style="width:180px; height:180px; object-fit:cover;">
+                    {% else %}
+                        <img src="{% static 'images/default-profile.png' %}" alt="Profile picture" class="img-fluid rounded-circle shadow" style="width:180px; height:180px;">
+                    {% endif %}
+                </div>
+
+
+                <div class="col-md-8">
+                    <h4 class="font-weight-bold">
+                        {{ application.candidate.candidate.get_full_name }}
+                    </h4>
+                    <p class="text-muted mb-2">
+                        {{ application.candidate.location|default:"Location not specified" }}
+                    </p>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <p class="mb-1"><i class="fa fa-envelope mr-1"></i> {{ application.candidate.candidate.email }}</p>
+                            <p class="mb-1"><i class="fa fa-phone mr-1"></i> {{ application.candidate.mobile|default:"-" }}</p>
+                            <p class="mb-1"><strong>Experience&nbsp;Type:</strong> {{ application.candidate.experience_type }}</p>
+                            {% if application.experience_years %}
+                                <p class="mb-1"><strong>Experience:</strong> {{ application.experience_years }} yrs</p>
+                            {% endif %}
+                            {% if application.notice_period %}
+                                <p class="mb-1"><strong>Notice&nbsp;Period:</strong> {{ application.notice_period }} days</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <p class="mb-2"><strong>Resume:</strong>
+                        <a href="{{ application.candidate.resume.url }}" target="_blank" class="btn btn-sm btn-secondary">View Resume</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if application.interview_datetime %}
+    <hr class="my-4">
+    <div class="alert alert-info mt-4 mx-auto" style="max-width: 400px;">
+        <h5 class="font-weight-bold mb-3">Interview Scheduled</h5>
+        <p><strong>Date & Time:</strong> {{ application.interview_datetime|date:"M d, Y - h:i A" }}</p>
+        <p><strong>Mode:</strong> {{ application.interview_mode|title }}</p>
+        <p>
+            <strong>
+                {% if application.interview_mode == 'online' or application.interview_mode == 'telephone' %}
+                    Link / Contact:
+                {% else %}
+                    Venue:
+                {% endif %}
+            </strong>
+            {{ application.interview_link_or_venue }}
+        </p>
+    </div>
+    {% endif %}
+
+    <div class="row mt-3">
+        <a href="{% url 'view_applicants' application.job.id  %}" class="btn btn-success mx-auto">GO BACK TO APPLICANT TABLE</a>
+    </div>
+</div>
+
+{% endblock %}

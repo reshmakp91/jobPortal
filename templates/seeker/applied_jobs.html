@@ -1,0 +1,167 @@
+{% extends 'seeker/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .applied-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: box-shadow 0.2s;
+        background-color: #fff;
+    }
+
+    .applied-card:hover {
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .job-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .company-name {
+        color: #555;
+    }
+
+    .status-badge {
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
+
+    .date-applied {
+        font-size: 0.9rem;
+        color: #888;
+    }
+
+    .view-btn {
+        background-color: #2563eb;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    .view-btn:hover {
+        background-color: #1e4ed8;
+    }
+
+</style>
+
+<div class="container mb-5" style="margin-top: 120px;">
+    {% for message in messages %}
+            <div class="h5 alert alert-warning mx-auto text-center mt-4" style=" max-width: 500px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    <h1 class="mb-4">My Jobs</h1>
+
+    <div class="dropdown mb-4">
+        <button class="btn btn-outline-secondary dropdown-toggle" data-toggle="dropdown" id="filterDrop">
+            {% if current_status == '1' %}Pending
+            {% elif current_status == '2' %}Accepted
+            {% elif current_status == '3' %}Rejected
+            {% elif current_status == '3' %}Application Viewd
+            {% elif current_profile == 'visited' %}Profile Visited
+            {% elif current_profile == 'not_visited' %}Profile Not Visited
+            {% else %}All Applied Jobs{% endif %}
+        </button>
+
+         <div class="dropdown-menu" aria-labelledby="filterDrop">
+            <h6 class="dropdown-header">Application status</h6>
+            <a class="dropdown-item {% if not current_status and not current_profile %}active{% endif %}" href="?">All Applied Jobs</a>
+            <a class="dropdown-item {% if current_status == '1' %}active{% endif %}" href="?status=1">Pending</a>
+            <a class="dropdown-item {% if current_status == '2' %}active{% endif %}" href="?status=2">Accepted</a>
+            <a class="dropdown-item {% if current_status == '3' %}active{% endif %}" href="?status=3">Rejected</a>
+            <a class="dropdown-item {% if current_status == '4' %}active{% endif %}"href="?status=4">Application Viewed</a>
+
+            <div class="dropdown-divider"></div>
+            
+            <h6 class="dropdown-header">Profile status</h6>
+            <a class="dropdown-item {% if current_profile == 'visited' %}active{% endif %}"href="?profile=visited">Profile Visited</a>
+            <a class="dropdown-item {% if current_profile == 'not_visited' %}active{% endif %}"href="?profile=not_visited">Profile Not Visited</a>
+        </div>
+    </div>
+    {% for message in messages %}
+            <div class="alert alert-danger h6 mx-auto" style="max-width: 400px;">
+                {{message}}
+            </div>
+        {% endfor %}
+    {% if applications %}
+        {% for app in applications %}
+            <div class="applied-card">
+                <div class="text-left mt-3 mt-md-0 mb-3">
+                    {% if app.profile_status == 1 %}
+                        <span class="alert alert-success p-1 ">Profile Visited</span>
+                    {% endif %}
+                </div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <div class="d-flex align-items-start">
+                        <!-- Employer Logo -->
+                    <div class="mr-3">
+                        <img src="{{ app.job.employer.logo.url }}" alt="Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                        </div>
+                    <div>
+                        <div class="job-title">
+                            <a href="{% url 'view_job' app.job.id %}">{{ app.job.designation }}</a>
+                        </div>
+                        <div class="company-name">{{ app.job.employer.company_name }}
+                            {% if app.job.employer.verification_requested == 1 and app.job.employer.is_verified == 1 %}
+                            <span class="text-success h4 mb-0 mr-1 mb-3" title="Verified company">
+                                <i class="fa fa-check-circle"></i>
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div  class="location">{{ app.job.employer.district }},{{ app.job.employer.state }}</div>
+                        <div class="date-applied mt-1">
+                            Applied on {{ app.submitted_at|date:"M d, Y" }}
+                            <p class="application_view"><a href="{% url 'view_application' app.job.id %}">View Aplication</a></p>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="text-right mt-3 mt-md-0 d-lg-block d-none">
+                        {% if app.status == 2 %}
+                            <span class="badge status-badge badge-success">Accepted</span>
+                        {% elif app.status == 3 %}
+                            <span class="badge status-badge badge-danger">Rejected</span>
+                        {% elif app.status == 4 %}
+                            <span class="badge status-badge badge-info">Application Viewed</span>
+                        {% elif app.status == 1 %}
+                            <span class="badge status-badge badge-secondary">Pending</span>
+                        {% endif %}
+
+                        <div class="mt-2">
+                            {% if app.job.status == 2 %}
+                                <span class="badge status-badge badge-dark mt-2">Job Closed on JobFind</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mx-auto mt-1 d-block d-lg-none">
+                        {% if app.status == 2 %}
+                            <span class="badge status-badge badge-success">Accepted</span>
+                        {% elif app.status == 3 %}
+                            <span class="badge status-badge badge-danger">Rejected</span>
+                        {% elif app.status == 4 %}
+                            <span class="badge status-badge badge-info">Application Viewed</span>
+                        {% elif app.status == 1 %}
+                            <span class="badge status-badge badge-secondary">Pending</span>
+                        {% endif %}
+
+                        <div class="mt-2">
+                            {% if app.job.status == 2 %}
+                                <span class="badge status-badge badge-dark mt-2">Job Closed on JobFind</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info text-center">No Jobs in selected category..</div>
+    {% endif %}
+</div>
+
+{% endblock %}

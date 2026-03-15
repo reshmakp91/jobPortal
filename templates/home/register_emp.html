@@ -1,0 +1,176 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    .register {
+        background: url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1470&q=80");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+</style>
+<div class="register py-5">
+    <div class="container-fluid" style="max-width: 1100px;">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-lg border-0 p-4" style="background-color: rgb(255, 247, 236);">
+                <h2 class="mb-2 d-none d-lg-block">Register as Employer</h2>
+                <h4 class="mb-2 d-lg-none d-block text-center">Register as Employer</h4>
+                {% for msg in messages %}
+                    <div class="h5 my-3 text-danger">{{ msg }}</div>
+                {% endfor %}
+                <hr class="bg-dark">
+                <form method="POST" action="{% url 'reg_emp' %}" enctype="multipart/form-data" class="p-1">
+                    {% csrf_token %}
+                    <div class="row content p-2">
+                        <div class="col-lg-6">
+                            
+                            <div class="row">
+                                <div class="form-group col-12">
+                                    <label for="company_name" class="h6 form-label">Company Name</label>
+                                    <input type="text" name="company_name" id="company_name" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-7">
+                                    <label for="logo" class="h6 form-label">Company Logo</label>
+                                    <input type="file" accept="images/" name="logo" id="logo" class="form-control-file" required>
+                                </div>
+                                <div class="form-group col-lg-5">
+                                    <label for="founded_year" class="h6 form-label">Founded Year</label>
+                                    <input type="number" name="founded_year" id="founded_year" class="form-control" min="1800" max="2100" required>
+                                </div>
+                               
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group col-12">
+                                    <label for="about" class="h6 form-label">About</label>
+                                    <textarea type="text" name="about" id="about" class="form-control" required style="height: 80px;"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-7">
+                                    <label for="company_type" class="h6 form-label">Company type</label>
+                                    <select name="company_type" id="company_type" class="form-control" required>
+                                        <option value="" selected>Choose type</option>
+                                        {% for value, label in COMPANY_CATEGORIES %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-group col-lg-5">
+                                    <label for="employee_count" class="h6 form-label">Employees Count</label>
+                                    <input type="number" name="employee_count" id="employee_count" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="gstin" class="h6 form-label">GSTIN / Company Registration No.</label>
+                                    <input type="text" name="gstin" id="gstin" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="linkedn" class="h6 form-label">LinkedIn Profile</label>
+                                    <input type="url" name="linkedn" id="linkedn" class="form-control" placeholder="https://linkedin.com/company/your-company">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="email" class="h6 form-label">Email</label>
+                                    <input type="email" name="email" id="email" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-6">
+                                    <label for="username" class="h6 form-label">Username</label>
+                                    <input type="text" name="username" id="gsusernamein" class="form-control">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label for="mobile" class="h6 form-label">Contact Number</label>
+                                    <input type="text" name="mobile" id="mobile" class="form-control" required>
+                                    <small id="mobileError" class="text-danger"></small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="addr" class="h6 form-label">Street Address</label>
+                                    <textarea type="text" name="addr" id="addr" class="form-control" style="height: 80px;" required></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-4">
+                                    <label for="district" class="h6 form-label">District</label>
+                                    <input type="text" name="district" id="district" class="form-control" required>
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <label for="state" class="h6 form-label">State</label>
+                                    <input type="text" name="state" id="state" class="form-control" required>
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <label for="pincode" class="h6 form-label">Pincode</label>
+                                    <input type="text" name="pincode" id="pincode" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-6">
+                                    <label for="head" class="h6 form-label">Headquarters</label>
+                                    <input type="text" name="head" id="head" class="form-control">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label for="domain" class="h6 form-label">Domain</label>
+                                    <select name="domain" id="domain" class="form-control" required>
+                                        <option value="" selected>Choose domain</option>
+                                        {% for value, label in BUSINESS_DOMAINS %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="website" class="h6 form-label">Website</label>
+                                    <input type="url" name="website" id="website" class="form-control" placeholder="https://example.com">
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <input type="hidden" class="form-control"  name="user_type" value="2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center mt-4">
+                        <button type="submit" class="btn btn-dark btn-lg mx-2">Register</button>
+                        <button type="reset" class="btn btn-outline-secondary btn-lg mx-2">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+        mobileInput = document.getElementById("mobile");
+        mobileInput.addEventListener("input", validateMobileNumber);
+        
+        function validateMobileNumber() {
+            mobilePattern = /^[6-9][0-9]{9}$/; 
+            if (!mobilePattern.test(mobileInput.value)) {
+                mobileError.textContent = "Mobile number must be 10 digits and start with 6-9";
+            return;
+        }
+
+  
+        else {
+            mobileError.textContent = ""; // Clear error
+        }
+    }
+    
+</script>
+
+{% endblock %}

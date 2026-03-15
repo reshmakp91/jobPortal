@@ -1,0 +1,145 @@
+{% extends "emp/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mb-5" style="margin-top: 150px;">
+    {% for message in messages %}
+        <div class="h5 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+    <h2 class="mb-2">Applicants for {{job.designation}}</h2>
+    <a href="{% url 'jobdetails' job.id %}">Click here to View Job</a>
+    
+
+    
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr class="text-center">
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Applied On</th>
+                        <th>Application</th>
+                        <th>Action</th>
+                        <th>Interviews</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% if applicants %}
+                    {% for app in applicants %}
+                        <tr class="text-center">
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <a href="{% url 'candidate' app.candidate.id job.id %}">
+                                    {{ app.candidate.candidate.first_name }} {{ app.candidate.candidate.last_name }}
+                                    {% if app.candidate.verification_requested == 1 and app.candidate.is_verified == 1 %}
+                                    <span class="text-success h4 mb-0 mr-3 mb-3 h5" title="Verified company">
+                                        <i class="fa fa-check-circle"></i>
+                                    </span>
+                                    {% endif %}
+                                </a>
+                            </td>
+                            <td>{{ app.candidate.candidate.email }}</td>
+                            <td>{{ app.submitted_at|date:"M d, Y" }}</td>
+                            <td>
+                                <a href="{% url 'view_application_employer' app.id %}" class="btn btn-sm btn-outline-primary">
+                                    View Application
+                                </a>
+                            </td>
+                            <td>
+                                {% if app.status != 2 and app.status != 3 %}
+                                    <a href="" class="btn btn-sm btn-outline-success" data-toggle="modal" data-target="#acceptModal{{app.candidate.id}}">Accept</a>
+                                    <a href="" class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#rejectModal{{app.candidate.id}}">Reject</a>
+                                {% elif app.status == 2 %}
+                                    <button class="btn btn-sm btn-success" disabled>Accepted</button>
+                                {% elif app.status == 3 %}
+                                    <button class="btn btn-sm btn-danger" disabled>Rejected</button>
+                                {% endif %}
+
+                            </td>
+                            <td>
+                                {% if app.status == 2 %}
+                                    {% if app.interview_datetime %}
+                                        <div>
+                                            <strong>Date:</strong> {{ app.interview_datetime|date:"M d, Y" }}<br>
+                                            <strong>Time:</strong> {{ app.interview_datetime|time:"h:i A" }}<br>
+                                            {% if app.interview_mode %}<strong>Mode:</strong> {{ app.interview_mode }}<br>{% endif %}
+                                            {% if app.interview_link %}<strong>Link:</strong> <a href="{{ app.interview_link }}" target="_blank">Join</a>{% endif %}
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">No interview sheduled</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        
+
+                        <div class="modal fade" id="acceptModal{{app.candidate.id}}" tabindex="-1" role="dialog" aria-labelledby="acceptModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <form method="post" action="{% url 'accept_application' app.id %}" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="acceptModalLabel">Shedule Interview</h5>
+                                            <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="form-group">
+                                                <label class="form-label h6">interview_mode</label>
+                                                <input type="datetime-local" class="form-control" name="interview_datetime" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label h6">interview_mode</label>
+                                                <select class="form-control" name="interview_mode" required>
+                                                    <option value="">Choose one</option>
+                                                    <option value="online">Online</option>
+                                                    <option value="telephone">Telephonic</option>
+                                                    <option value="In-person">In-Person</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label h6">Venue</label>
+                                                <input type="text" class="form-control" name="venue" required>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="modal fade" id="rejectModal{{app.candidate.id}}" tabindex="-1" role="dialog" aria-labelledby="rejectModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <form method="post" action="{% url 'reject_application' app.id %}" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="acceptModalLabel">Reject Application</h5>
+                                            <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p> Do you really want to reject this application?</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-primary">Confirm</button>
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    {% endfor %}
+                     {% else %}
+                        <p class="text-muted">No applicants found.</p>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+   
+</div>
+
+{% endblock %}

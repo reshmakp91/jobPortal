@@ -1,0 +1,113 @@
+{% extends 'seeker/base.html' %}
+{% block content %}
+{% load static %}
+
+
+<div class="container py-4 mb-5 " style="margin-top: 100px;">
+    <form method="get" action="" class="p-3 mb-4" style="border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+        <div class="row align-items-center">
+        <!-- Job title / keyword -->
+            <div class="col-md-4">
+                <input type="text" name="q" class="form-control mb-2" placeholder="Search by Designation" value="{{ current_q|default:'' }}" style="border-radius: 20px;">
+            </div>
+        <!-- Location -->
+            <div class="col-md-3">
+                <input type="text" name="location" class="form-control mb-2" placeholder="Enter location" value="{{ current_location|default:'' }}" style="border-radius: 20px;">
+            </div>
+            <!-- Posting time -->
+            <div class="col-md-2">
+                <select name="posted" class="form-control mb-2" style="border-radius: 20px;">
+                    <option value="">Any time</option>
+                    <option value="1" {% if current_posted == '1' %}selected{% endif %}>Last 24 hours</option>
+                    <option value="7" {% if current_posted == '7' %}selected{% endif %}>Last 7 days</option>
+                    <option value="30" {% if current_posted == '30' %}selected{% endif %}>Last 30 days</option>
+                </select>
+            </div>
+            <!-- Job type -->
+            <div class="col-md-2">
+                <select name="job_type" class="form-control mb-2" style="border-radius: 20px;" placeholder="Select Job type">
+                    <option value="">Select Job Type</option>
+                    <option value="FT" {% if current_job_type == 'FT' %}selected{% endif %}>Full‑time</option>
+                    <option value="PT" {% if current_job_type == 'PT' %}selected{% endif %}>Part‑time</option>
+                    <option value="CT" {% if current_job_type == 'CT' %}selected{% endif %}>Contract</option>
+                    <option value="IN" {% if current_job_type == 'IN' %}selected{% endif %}>Internship</option>
+                </select>
+            </div>
+            <!-- Submit -->
+            <div class="col-md-1 text-end">
+                <button class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+    {% for message in messages %}
+        <div class="alert alert-danger h6 mx-auto" style="max-width: 400px;">
+            {{message}}
+        </div>
+    {% endfor %}
+    {% if completion != 100 %}
+    <div class="p-4 rounded shadow-lg d-flex align-items-center mb-5" style="background-color: #e8f0fe; border-left: 6px solid #007bff;">
+    
+        <!-- Profile Icon with Circle -->
+        <div class="me-4 d-flex justify-content-center align-items-center" style="width: 100px; height: 100px; border-radius: 50%; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <i class="fa fa-user fa-3x text-primary"></i>
+        </div>
+        <!-- Profile Info and Progress -->
+        <div class="flex-grow-1 ml-3">
+            <h5 class="mb-1 font-weight-bold text-dark">Complete your profile</h5>
+
+            <!-- Progress Bar -->
+            <div class="progress mb-2" style="height: 25px; border-radius: 10px; background-color: #d6e0f0;">
+                <div class="progress-bar bg-primary" role="progressbar" style=" width: {{ completion }}%;" aria-valuenow="{{ completion }}" aria-valuemin="0" aria-valuemax="100">{{ completion|default:0 }}%</div>
+            </div>
+
+            <p class="mb-2 text-muted small">
+                You're more likely to get noticed by employers when your profile is 100% complete.
+            </p>
+            <a href="{% url 'profile' %}" class="btn btn-outline-primary btn-sm font-weight-semibold">Complete Profile</a>
+        </div>
+    </div>
+    {% endif %}
+    
+    {% for job in jobs %}
+    <div class="row mb-4 justify-content-center">
+        <div class="card h-100 w-100 shadow pl-3 border-0" style="border-radius: 15px;">
+            <div class="position-absolute" style="top: 15px; right: 15px;">
+                <img src="{{ job.employer.logo.url }}" alt="Company Logo" style="width: 80px; height: 80px; object-fit: cover;" class="mr-2 d-lg-block d-none">
+                <img src="{{ job.employer.logo.url }}" alt="Company Logo" style="width: 40px; height: 40px; object-fit: cover;" class="mr-2 d-block d-lg-none">
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ job.designation }}</h5>
+                <p class="text-muted mb-1">{{ job.employer.company_name }}
+                    {% if job.employer.verification_requested == 1 and job.employer.is_verified == 1 %}
+                        <span class="text-success h4 mb-0 mr-3 mb-3" title="Verified profile">
+                            <i class="fa fa-check-circle"></i>
+                        </span>
+                    {% endif %}
+                </p>
+                 <p class="mb-1"><strong>Location:</strong> {{ job.employer.district }}</p>
+                <p class="mb-2"><i class="fa fa-map-marker-alt me-2 mr-2"></i>{{job.work_mode}}</p>
+                <p class="text-muted mb-2">
+                    <i class="fa-solid fa-briefcase me-2 mr-2"></i>{{ job.experience_min }}-{{ job.experience_max }} yrs |
+                    <i class="fa-solid fa-indian-rupee-sign me-2 mr-2 ml-2"></i>{{ job.salary }}
+                </p>
+                <p class="text-muted mb-2">
+                    Posted on - {{job.posting_date}}
+                </p>
+                <p class="mb-2">
+                    <i class="fa-solid fa-file me-2 mr-2"></i>{{ job.employer.about|slice:":90" }}...
+                </p>
+                <a href="{% url 'view_job' job.id %}" class="btn btn-outline-primary btn-sm mt-1">View Job</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-info">No Jobs in this category.</div>
+    {% endfor %}
+
+</div>
+
+
+
+{% endblock %}

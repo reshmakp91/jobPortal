@@ -1,0 +1,88 @@
+{% extends "emp/base.html" %}
+{% load static %}
+{% block content %}
+
+
+
+<div class="container pt-4 mb-5" style="margin-top:100px">
+    {% for message in messages %}
+        <div class="h5 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+ 
+      <h1 class="mb-3">My Job Posts</h1>
+      
+  
+  <form method="get" action="" class="p-3 mb-4 justify-content-center">
+        <div class="row align-items-center justify-content-center">
+          <div class="col-md-2 d-lg-block d-none"><p class="text-right mt-2"><strong>Filter by :</strong></p></div>
+          <div class="col-12 d-block d-lg-none"><p class="mt-2"><strong>Filter by :</strong></p></div>
+ 
+            <div class="col-md-3">
+                <select name="posted" class="form-control mb-2">
+                  <option value=""   {% if current_posted == ""  %}selected{% endif %}>Any time</option>
+                  <option value="7"  {% if current_posted == "7" %}selected{% endif %}>1 week ago</option>
+                  <option value="14" {% if current_posted == "14" %}selected{% endif %}>2 weeks ago</option>
+                  <option value="21" {% if current_posted == "21" %}selected{% endif %}>3 weeks ago</option>
+                  <option value="30" {% if current_posted == "30" %}selected{% endif %}>1 month ago</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="q" class="form-control mb-2" >
+                <option value="" {% if current_q == "" %}selected{% endif %}>All Jobs</option>
+                <option value="0" {% if current_q == "0" %}selected{% endif %}>Admin Approval Pending</option>
+                <option value="1" {% if current_q == "1" %}selected{% endif %}>Live</option>
+                <option value="2" {% if current_q == "2" %}selected{% endif %}>Closed</option>
+                <option value="3" {% if current_q == "3" %}selected{% endif %}>Admin Rejected</option>
+          </select>
+            </div>
+
+            <div class="col-md-1 text-end">
+                <button class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+    
+
+  <div class="row justify-content-center w-100 mx-auto" id="jobGrid">
+      {% for job in jobs %}
+    <div class="col-12 mb-4 d-flex justify-content-center ">
+        <div class="card h-100 w-100 shadow pl-3 border-0" style="border-radius: 15px;">
+            <div class="position-absolute" style="top: 15px; right: 15px;">
+                <img src="{{ job.employer.logo.url }}" alt="Company Logo" style="width: 80px; height: 80px; object-fit: cover;" class="d-lg-block d-none mr-2 img-fluid">
+                <img src="{{ job.employer.logo.url }}" alt="Company Logo" style="width: 30px; height: 30px; object-fit: cover;" class="d-block d-lg-none mr-2 img-fluid">
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ job.designation }}</h5>
+                <p class="text-muted mb-1">{{ job.employer.company_name }}
+                  {% if employer.verification_requested == 1 and employer.is_verified == 1 %}
+                        <span class="text-success h4 mb-0 mr-3 mb-3" title="Verified company">
+                            <i class="fa fa-check-circle"></i>
+                        </span>
+                    {% endif %}
+
+                </p>
+                <p class="mb-2"><i class="fa fa-map-marker-alt me-2 mr-2"></i>{{job.work_mode}}</p>
+                <p class="text-muted mb-2">
+                    <i class="fa-solid fa-briefcase me-2 mr-2"></i>{{ job.experience_min }}-{{ job.experience_max }} yrs |
+                    <i class="fa-solid fa-indian-rupee-sign me-2 mr-2 ml-2"></i>{{ job.salary }}
+                </p>
+                <p class="mb-2">
+                    <i class="fa-solid fa-file me-2 mr-2"></i>{{ job.employer.about|slice:":90" }}...
+                </p>
+                <p class="text-muted mb-2">{{ job.skills_required }}</p>
+                <a href="{% url 'jobdetails' job.id %}" class="btn btn-outline-primary btn-sm mt-1">View Job</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if not jobs %}
+      <div class="alert alert-info  " style="max-width: 400px; margin-left: 200px;">You have no job posts in this category.</div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'emp/base.html' %}
+{% block content %}
+{% load static %}
+
+
+<div class="register py-5" style="margin-top: 100px;">
+    
+    <div class="container-fluid" style="max-width: 1100px;">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-lg border-0 p-4" style="background-color: rgb(255, 247, 236);">
+                <h2 class="mb-2">ADD JOB POST</h2>
+                {% for msg in messages %}
+                    <div class="h5 my-3 text-danger">{{ msg }}</div>
+                {% endfor %}
+                <hr class="bg-dark">
+                <form method="POST" action="{% url 'addpost' %}" class="p-1">
+                    {% csrf_token %}
+                    <div class="row content p-2">
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="designation" class="h6 form-label">Designation</label>
+                                    <input type="text" name="designation" id="designation" class="form-control" required>
+                                </div>                              
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-12">
+                                    <label for="description" class="h6 form-label">Description</label>
+                                    <textarea type="text" name="description" id="description" class="form-control" required style="height: 100px;"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="employment_type" class="h6 form-label">Employement Type</label>
+                                    <select name="employment_type" id="employment_type" class="form-control" required>
+                                        <option value="" selected>Choose type</option>
+                                        {% for value, label in EMPLOYMENT_TYPES %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                                
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="work_mode" class="h6 form-label">Work mode</label>
+                                    <select name="work_mode" id="work_mode" class="form-control" required>
+                                        <option value="" selected>Choose type</option>
+                                        {% for value, label in WORK_MODE_CHOICES %}
+                                            <option value="{{ value }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group col-lg-6">
+                                    <label for="experience_min" class="h6 form-label">Min-Experience<br>(in years)</label>
+                                    <input type="number" name="experience_min" id="experience_min" class="form-control" required>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label for="experience_max" class="h6 form-label">Max-Experience<br>(in years)</label>
+                                    <input type="number" name="experience_max" id="experience_max" class="form-control" required>
+                                </div>
+                                
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-6">
+                                    <label for="salary" class="h6 form-label">Salary</label>
+                                    <input type="text" name="salary" id="salary" class="form-control" placeholder="3LPA" required>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label for="openings" class="h6 form-label">No: of Openings</label>
+                                    <input type="number" name="openings" id="openings" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group col-12">
+                                    <label for="role" class="h6 form-label">Job Role & Responsibilities</label>
+                                    <textarea type="text" name="role" id="role" class="form-control" required style="height: 100px;" placeholder="Text seperated by new lines"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-12">
+                                    <label for="benefits" class="h6 form-label">Benefits</label>
+                                    <textarea type="text" name="benefits" id="benefits" class="form-control" required style="height: 100px;" placeholder="Text seperated by new lines"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="req" class="h6 form-label">Skills & Requirements</label>
+                                    <textarea type="text" name="req" id="req" class="form-control" style="height: 100px;" required placeholder="Text seperated by new lines"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="education" class="h6 form-label">Education/Eligibility Criteria</label>
+                                    <textarea type="text" name="education" id="education" class="form-control" style="height: 100px;" required placeholder="Text seperated by new lines"></textarea>
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <input type="hidden" class="form-control" name="company" value="{{employer.id}}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button type="submit" class="btn btn-dark btn-lg w-25 d-none d-lg-block mx-auto">Send Request</button>
+                        <button type="submit" class="btn btn-dark btn-lg d-block d-lg-none mx-auto">Send Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

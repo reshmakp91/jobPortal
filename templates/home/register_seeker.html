@@ -1,0 +1,176 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        background-color: #f1f3f6;
+    }
+    .register {
+        background: url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1470&q=80");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .option-box {
+        border: 1px solid #ced4da;
+        border-radius: 20px;
+        background: #fff;
+        cursor: pointer;
+        transition: .2s;
+    }
+    .option-box:hover {
+        box-shadow: 0 0 0 2px rgba(0,0,0,.06);
+    }
+  
+    input[type="radio"]:checked + .option-box {
+        border-color: #007bff;
+        box-shadow: 0 0 0 2px rgba(0,123,255,.25);
+    }
+</style>
+
+<div class="register py-5">
+    <div class="container-fluid p-1" style="max-width: 650px;">
+        <div class="mx-auto">
+            <div class="card shadow-lg border-0 p-4" style="background-color: rgb(255, 247, 236);">
+                <h2 class="mb-2 d-lg-block d-none">Create your JobFind profile</h2>
+                <h4 class="mb-2 d-block d-lg-none">Create your JobFind profile</h4>
+                <p class="text-muted">Search & apply to jobs from India's No.1 Job Site</p>
+                {% for msg in messages %}
+                    <div class="h5 my-3 text-danger">{{ msg }}</div>
+                {% endfor %}
+                <hr class="bg-dark">
+                <form method="POST" action="{% url 'reg_seek' %}" enctype="multipart/form-data" class="p-1 pb-3">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-lg-6 form-group">
+                            <label class="form-label h6">First Name<span class="text-danger h5">*</span></label>
+                            <input type="text" class="form-control" name="fname" style="border-radius: 20px;" required>
+                        </div>
+                        <div class="col-lg-6 form-group">
+                            <label class="form-label h6">Last Name<span class="text-danger h5">*</span></label>
+                            <input type="text" class="form-control" name="lname" style="border-radius: 20px;" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 form-group">
+                            <label class="form-label h6">Email Address<span class="text-danger h5">*</span></label>
+                            <input type="email" class="form-control" name="email" style="border-radius: 20px;" required>
+                            
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 form-group">
+                            <label class="form-label h6">Contact Number<span class="text-danger h5">*</span></label>
+                            <input type="text" class="form-control" id="mobile" name="mobile" style="border-radius: 20px;" required>
+                            <small id="mobileError" class="text-danger"></small>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-7 form-group">
+                            <label class="form-label h6 d-block">Gender<span class="text-danger h5">*</span></label>
+                            <div class="form-check form-check-inline me-3">
+                                <input class="form-check-input" type="radio" name="gender" value="Male" required>
+                                <label class="form-check-label">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline me-3">
+                                <input class="form-check-input" type="radio" name="gender"  value="Female" required>
+                                <label class="form-check-label">Female</label>
+                            </div>
+                            <div class="form-check form-check-inline me-3">
+                                <input class="form-check-input" type="radio" name="gender" value="NA" required>
+                                <label class="form-check-label">Prefer Not to Say</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 form-group">
+                            <label class="form-label h6">Date of Birth<span class="text-danger h5">*</span></label>
+                            <input type="date" class="form-control" name="dob" style="border-radius: 20px;" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-lg-12">
+                            <label class="form-label h6">Work Status<span class="text-danger h5">*</span></label>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="radio" id="work-exp" name="experience_type" value="Experienced" class="d-none" required>
+                                    <label for="work-exp" class="option-box w-100 p-3">
+                                        <strong>I'm experienced</strong><br>
+                                        <small class="text-muted">
+                                            I have work experience (excluding internships)
+                                        </small>
+                                    </label>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <input type="radio" id="work-fresher" name="experience_type" value="Fresher" class="d-none" required>
+                                    <label for="work-fresher" class="option-box w-100 p-3">
+                                        <strong>I'm a fresher</strong><br>
+                                        <small class="text-muted">
+                                            I am a student / haven't worked after graduation
+                                        </small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 form-group">
+                            <label class="form-label h6">About me</label>
+                            <textarea class="form-control" name="about" rows="5" style="border-radius: 20px;"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 form-group">
+                            <label class="form-label h6">Choose a username<span class="text-danger h5">*</span></label>
+                            <input type="text" class="form-control" name="username" rows="5" style="border-radius: 20px;" required>
+                        </div>
+                        <div class="col-lg-6 form-group">
+                            <label class="form-label h6">Location<span class="text-danger h5">*</span></label>
+                            <input type="text" class="form-control" name="location" rows="5" style="border-radius: 20px;" required>
+                        </div>
+                    </div>
+        
+                    <div class="row">
+                        <div class="col-lg-12 form-group">
+                            <label class="form-label h6">Skills</label>
+                            <textarea class="form-control" name="skills" rows="5" style="border-radius: 20px;"></textarea>
+                        </div>
+                    </div>
+                    
+                        <input type="hidden" class="form-control"  name="user_type" value="3">
+        
+                    <div class="row justify-content-center mt-4">
+                        <button type="submit" class="btn btn-dark btn-lg mx-2">Register</button>
+                        <button type="reset" class="btn btn-outline-secondary btn-lg mx-2">Clear</button>
+                    </div>
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+        mobileInput = document.getElementById("mobile");
+        mobileInput.addEventListener("input", validateMobileNumber);
+        
+function validateMobileNumber() {
+  mobilePattern = /^[6-9][0-9]{9}$/; 
+  if (!mobilePattern.test(mobileInput.value)) {
+    mobileError.textContent = "Mobile number must be 10 digits and start with 6-9";
+    return;
+  }
+
+  
+  else {
+    mobileError.textContent = ""; // Clear error
+  }
+}
+
+
+
+
+</script>
+
+{% endblock %}

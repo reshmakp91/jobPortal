@@ -1,0 +1,60 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5 mb-5">
+    {% for message in messages %}
+        <div class="text-danger text-center">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card shadow-lg p-4 mx-auto" style="max-width: 600px; background-color: #fdfdfd;">
+        <h2 class="text-center text-primary mb-4">Admin Profile</h2>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-12 col-sm-5 text-sm-right font-weight-bold">Username:</div>
+            <div class="col-10 col-sm-6">{{ user.username }}</div>
+            <div class="col-2 col-sm-1 text-right">
+                <a href="{% url 'edit_username' %}" title="Edit Username"><i class="fas fa-edit text-primary"></i></a>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-12 col-sm-5 text-sm-right font-weight-bold">Email:</div>
+            <div class="col-10 col-sm-6">{{ user.email }}</div>
+            <div class="col-2 col-sm-1 text-right">
+                <a href="{% url 'edit_email' %}" title="Edit Email"><i class="fas fa-edit text-primary"></i></a>
+            </div>
+        </div>
+
+        <div class="row mb-4 align-items-center">
+            <div class="col-12 col-sm-5 text-sm-right font-weight-bold">Role:</div>
+            <div class="col-12 col-sm-7">Administrator</div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'reset_password' %}" class="btn btn-warning px-4"><i class="fas fa-key mr-1"></i>Change Password</a>
+        </div>
+    </div>
+</div>
+
+
+<div class="card p-4 my-4" style="border: none;">
+    <div class="card-header bg-info text-white" style="cursor:pointer;">
+        <h5 class="mb-0"><i class="fas fa-tasks mr-2"></i>Duties &amp; Privileges</h5>
+    </div>
+    <div>
+        <ul class="list-group">
+            <li class="list-group-item"><i class="fas fa-check-circle text-success mr-2"></i>Approve / reject employer registrations</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success mr-2"></i>Approve, edit, or remove job posts</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success mr-2"></i>Verify Employer profiles</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success mr-2"></i>Approve / reject job-seeker registrations</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success mr-2"></i>Verify job-seeker profiles</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success mr-2"></i>Monitor all platform activities</li>
+        </ul>
+    </div>
+</div>
+
+
+
+
+{% endblock %}

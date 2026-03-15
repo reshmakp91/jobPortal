@@ -1,0 +1,135 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    .hero {
+        height:100vh; 
+        background:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80'); 
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 90vh;
+    }
+    .overlay {
+        top:0; 
+        left:0; 
+        background:rgba(0,0,0,.6);
+    }
+</style>
+
+<div class="position-relative">
+    <div class="hero w-100"></div>
+    <div class="overlay position-absolute w-100 h-100 d-flex flex-column justify-content-center align-items-center text-center text-white">
+        {% for message in messages %}
+            <div class="h5 alert alert-warning mx-auto text-center mt-4" style=" max-width: 500px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+        <h1 class="display-4 font-weight-bold mb-3">Find Your Dream Job</h1>
+        <p class="lead mb-4">Connecting talents with opportunities - fast, smart, and simple.</p>
+    <div>
+    <a href="{% url 'seeker_home' %}" class="btn btn-danger btn-lg mr-2">Find Jobs</a>
+    <a href="{% url 'add_job' %}" class="btn btn-outline-light btn-lg">Post a Job</a>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="font-weight-bold text-danger display-4">Why Choose JobFind?</h1>
+        <p class="text-muted">We help you connect with top employers and the best job seekers.</p>
+    </div>
+
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0">
+                <div class="card-body">
+                    <i class="fas fa-briefcase fa-3x text-success mb-3"></i>
+                    <h5 class="card-title font-weight-bold">Jobs Across India</h5>
+                    <p class="card-text text-muted">From metro cities to small towns, explore thousands of job listings across multiple industries and regions tailored to your preferences.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0">
+                <div class="card-body">
+                    <i class="fas fa-user-check fa-3x text-success mb-3"></i>
+                    <h5 class="card-title font-weight-bold">Verified Employers</h5>
+                    <p class="card-text text-muted">All companies on JobFind go through a verification process, so job seekers can apply confidently and securely to legitimate job offers.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0">
+                <div class="card-body">
+                    <i class="fas fa-rocket fa-3x text-success mb-3"></i>
+                    <h5 class="card-title font-weight-bold">Fast Hiring</h5>
+                    <p class="card-text text-muted">Our streamlined application process and real-time status updates help candidates land jobs faster while keeping employers in the loop.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="font-weight-bold text-danger display-4">What Our Users Say</h1>
+            <p class="text-muted lead">Loved by job seekers and employers across India.</p>
+        </div>
+
+        <div class="row">
+            <!-- Testimonial 1 -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg p-5 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Aisha" class="rounded-circle mr-4" width="70" height="70">
+                    <div>
+                    <h5 class="mb-1 text-danger font-weight-bold">Aisha Rahman</h5>
+                    <span class="text-muted">Software Engineer</span>
+                </div>
+            </div>
+            <p class="text-dark font-italic lead">“Thanks to JobFind, I landed my first tech job in under two weeks. The interface is clean and the alerts are super helpful!”</p>
+            <div class="text-warning mt-3">
+                <i class="fas fa-star fa-lg"></i>
+                <i class="fas fa-star fa-lg"></i>
+                <i class="fas fa-star fa-lg"></i>
+                <i class="fas fa-star fa-lg"></i>
+                <i class="far fa-star fa-lg"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-lg border-0 rounded-lg p-5 h-100">
+            <div class="d-flex align-items-center mb-4">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajiv" class="rounded-circle mr-4" width="70" height="70">
+            <div>
+            <h5 class="mb-1 text-danger font-weight-bold">Rajiv Menon</h5>
+              <span class="text-muted">HR Manager, CodeCraft</span>
+        </div>
+    </div>
+    <p class="text-dark font-italic lead">“The platform helped us find skilled developers and designers quickly. Posting jobs is easy and efficient.”</p>
+          <div class="text-warning mt-3">
+            <i class="fas fa-star fa-lg"></i>
+            <i class="fas fa-star fa-lg"></i>
+            <i class="fas fa-star fa-lg"></i>
+            <i class="fas fa-star fa-lg"></i>
+            <i class="fas fa-star fa-lg"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "emp/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f1f3f6;
+    }
+</style>
+
+<div class="container pt-4 mb-5" style="margin-top:100px">
+    {% for message in messages %}
+        <div class="h5 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+    <div class="d-lg-flex justify-content-between align-items-center mb-4 d-none">
+        <div class="d-flex align-items-center">
+            <img src="{{ job.employer.logo.url }}" class="mr-2" style="width:100px; height:100px;">
+            <div class="ms-3">
+                <h2 class="mb-1">{{ job.designation }}</h2>
+                <h6 class="mb-0"><a href="{% url 'emp_view_profile' %}">{{ job.employer.company_name }}</a>
+                    {% if employer.verification_requested == 1 and employer.is_verified == 1 %}
+                        <span class="text-success h4 mb-0 mr-3 mb-3" title="Verified company">
+                            <i class="fa fa-check-circle"></i>
+                        </span>
+                    {% endif %}
+                </h6>
+                {% if job.status == 0 %}
+                    <span class="badge badge-warning">Pending</span>
+                {% elif job.status == 1 %}
+                    <span class="badge badge-success ml-2">Live</span>
+                {% elif job.status == 2 %}
+                    <span class="badge badge-secondary">Closed</span>
+                {% elif job.status == 3 %}
+                    <span class="badge badge-danger ml-2">Rejected</span></p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="btn-group">
+            <a href="{% url 'editjobpage' job.id %}" class="btn btn-sm btn-outline-success mr-2" title="Edit this job"><i class="fa-solid fa-2x fa-pen-to-square"></i></a>
+            {% if job.status == 1 %}
+                <a href="{% url 'close_job' job.id %}" class="btn btn-sm btn-outline-primary mr-2" title="Mark as Closed" ><i class="fa-solid fa-2x fa-circle-xmark"></i></a>
+            {% elif job.status == 2 %}
+                <a href="{% url 'go_live' job.id %}" class="btn btn-sm btn-outline-primary mr-2" title="Make job active again" ><i class="fa-solid fa-2x fa-check"></i></a>
+            {% endif %}
+            <a href="{% url 'delete_job' job.id %}" class="btn btn-sm btn-outline-danger mr-2" title="Delete permanently"><i class="fa-solid fa-2x fa-trash"></i></a>
+        </div>
+    </div>
+    <div class="d-lg-none d-flex flex-column justify-items-center mb-2">
+        <img src="{{ employer.logo.url }}" alt="Company Logo" class="mb-3 mx-auto" style="height: 120px; width: 120px;">
+        <div class="ms-3">
+            <h3 class="mb-1 text-center">{{ job.designation }}</h3>
+            <h6 class="mb-0 text-center"><a href="">{{ job.employer.company_name }}</a></h6>
+            {% if job.status == 0 %}
+                <span class="badge badge-warning" style="margin-left: 150px;">Pending</span>
+            {% elif job.status == 1 %}
+                <span class="badge badge-success" style="margin-left: 150px;">Live</span>
+            {% elif job.status == 2 %}
+                <span class="badge badge-secondary" style="margin-left: 150px;">Closed</span>
+            {% elif job.status == 3 %}
+                <span class="badge badge-danger" style="margin-left: 150px;">Rejected</span></p>
+            {% endif %}
+        </div>
+        <div class="btn-group mx-auto mt-2">
+            <a href="{% url 'editjobpage' job.id %}" class="btn btn-sm btn-outline-success mr-2" title="Edit this job"><i class="fa-solid fa-pen-to-square"></i></a>
+            {% if job.status == 1 %}
+                <a href="{% url 'close_job' job.id %}" class="btn btn-sm btn-outline-primary mr-2" title="Mark as Closed" ><i class="fa-solid fa-circle-xmark"></i></a>
+            {% elif job.status == 2 %}
+                <a href="{% url 'go_live' job.id %}" class="btn btn-sm btn-outline-primary mr-2" title="Make job active again"><i class="fa-solid fa-check"></i></a>
+            {% endif %}
+            <a href="{% url 'delete_job' job.id %}" class="btn btn-sm btn-outline-danger mr-2" title="Delete permanently"><i class="fa-solid fa-trash"></i></a>
+        </div>
+    </div>
+
+
+<div class="shadow-sm p-4 bg-white rounded">
+    <div class="mb-5">
+        <h5 class="font-weight-bold mb-3">Job Overview</h5>
+        <ul class="list-unstyled mb-0">
+            <li><strong>Employment Type:</strong> {{ job.get_employment_type_display }}</li>
+            <li><strong>Mode of Work:</strong> {{ job.work_mode }}</li>
+            <li><strong>Experience:</strong> {{ job.experience_min }}-{{ job.experience_max }} yrs</li>
+            <li><strong>Openings:</strong> {{ job.openings }}</li>
+            {% if job.salary %}
+                <li><strong>Salary:</strong> {{ job.salary }}</li>
+            {% endif %}
+            <li><strong>Submitted At:</strong> {{ job.submitted_at|date:"M d, Y H:i" }}</li>
+            {% if job.posting_date %}
+                <li><strong>Posted On:</strong> {{ job.posting_date|date:"M d, Y H:i" }}</li>
+            {% endif %}
+            <li><strong>No: of applicants: </strong>{{applicants}}
+                <span><a href="{% url 'view_applicants' job.id %}" class="ml-3">View applicants</a></span>
+            </li>
+        </ul>
+    </div>
+
+
+    {% if job.description %}
+        <div class="mb-5">
+            <h5 class="font-weight-bold mb-3">Job Description</h5>
+            <p>{{ job.description }}</p>
+        </div>
+    {% endif %}
+
+    {% if responsibilities_list %}
+        <div class="mb-5">
+            <h5 class="font-weight-bold mb-3">Job Role & Responsibilities</h5>
+            <ul class="pl-3">
+                {% for item in responsibilities_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if requirements_list %}
+        <div class="mb-5">
+            <h5 class="font-weight-bold mb-3">Skills & Requirements</h5>
+            <ul class="pl-3">
+                {% for item in requirements_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if eligibility_list %}
+        <div class="mb-5">
+            <h5 class="font-weight-bold mb-3">Education & Eligibility Criteria</h5>
+            <ul class="pl-3">
+                {% for item in eligibility_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+
+    {% if benefits_list %}
+        <div class="mb-5">
+            <h5 class="font-weight-bold mb-3">Benefits</h5>
+            <ul class="pl-3">
+                {% for item in benefits_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+
+    <div class="row mb-4">
+        <a href="{% url 'jobs' %}" class="btn btn-outline-dark ml-auto w-25 mr-3 mt-3 d-lg-block d-none">CLICK HERE TO GO BACK TO JOBS</a>
+         <a href="{% url 'jobs' %}" class="btn btn-outline-dark ml-auto mr-3 mt-3 d-block d-lg-none">CLICK HERE TO GO BACK TO JOBS</a>
+    </div>
+    
+
+{% endblock %}

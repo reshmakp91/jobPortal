@@ -1,0 +1,72 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mb-5" style="margin-top: 50px;">
+    {% for message in messages %}
+        <div class="h5 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+    <h2 class="mb-4">Applicants - <a href="{% url 'jobdetails' job.id %}" class="text-dark">{{ job.designation }}</a></h2>
+
+    {% if applicants %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr class="text-center">
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>View</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applicants %}
+                        <tr class="text-center">
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <a href="{% url 'candidate_profile' app.candidate.id %}">
+                                    {{ app.candidate.candidate.first_name }} {{ app.candidate.candidate.last_name }}
+                                    {% if app.candidate.verification_requested == 1 and app.candidate.is_verified == 1 %}
+                                    <span class="text-success h4 mb-0 mr-3 mb-3 h5" title="Verified company">
+                                        <i class="fa fa-check-circle"></i>
+                                    </span>
+                                    {% endif %}
+                                </a>
+                            </td>
+                            <td>{{ app.candidate.candidate.email }}</td>
+                            <td>
+                                <a href="{% url 'view_application_admin' app.id %}" class="btn btn-sm btn-outline-primary">
+                                    View Application
+                                </a>
+                            </td>
+                            <td>{{ app.submitted_at|date:"M d, Y" }}</td>
+                            <td>
+                                {% if app.status == 2 %}
+                            <span class="badge status-badge badge-success">Accepted</span>
+                        {% elif app.status == 3 %}
+                            <span class="badge status-badge badge-danger">Rejected</span>
+                        {% elif app.status == 4 %}
+                            <span class="badge status-badge badge-info">Application Viewed</span>
+                        
+                        {% elif app.status == 1 %}
+                            <span class="badge status-badge badge-secondary">Pending</span>
+                        {% endif %}
+                        <br>
+                               {% if app.profile_status == 1 %}
+                        <p class="badge status-badge badge-warning">Profile Visited</p>
+                    {% endif %}
+
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No applicants found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

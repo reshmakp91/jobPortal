@@ -1,0 +1,116 @@
+{% extends 'emp/base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    body {
+        background-color: #f1f3f6;
+    }
+    @media(max-width:576px) {
+        .name {
+            font-size: 24px;
+            text-align: center;
+        }
+        .editbtn {
+            margin-left: 120px;
+            margin-bottom: 20px;
+        }
+        
+    }
+</style>
+<div class="container mb-5" style="margin-top: 150px;">
+    {% for message in messages %}
+        <div class="h5 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+    <div class="row">
+        <div class="col-md-2 text-center">
+            <img src="{{ employer.logo.url }}" alt="Company Logo" class="mb-3" style="height: 120px; width: 120px;">
+        </div>
+        <div class="col-md-10">
+            <div class="d-flex flex-wrap flex-column flex-md-row align-items-center">
+                <h1 class="name mb-2 mb-md-1 mr-2">{{ employer.company_name }}</h1>
+                {% if employer.verification_requested == 1 and employer.is_verified == 1 %}
+                <span class="text-success h4 mb-0 mr-3 mb-3" title="Verified company"><i class="fa fa-check-circle"></i></span>
+                {% elif employer.verification_requested == 1 and employer.is_verified == 0 %}
+                <span class="text-info h6 mb-0 mr-3 mb-3">
+                    <i class="fas fa-clock mr-1"></i> Verification requested
+                </span>
+                {% elif employer.verification_requested == 0 and employer.is_verified == 0 %}
+                <form method="post" action="{% url 'verify_profile_request' %}" class="mr-3 mb-3">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-warning btn-sm">
+                        Request verification
+                    </button>
+                </form>
+            {% endif %}
+            
+        </div>
+        <a href="{% url 'emp_edit_profile' %}" class="editbtn btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
+    </div>
+    <div class="card shadow border-0 p-4">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>Company Type</th>
+                    <td>{{ employer.company_type }}</td>
+                </tr>
+                <tr>
+                    <th>Domain</th>
+                    <td>{{ employer.domain }}</td>
+                </tr>
+                <tr>
+                    <th>Founded Year</th>
+                    <td>{{ employer.founded_year }}</td>
+                </tr>
+                <tr>
+                    <th>Employees</th>
+                    <td>{{ employer.employee_count }}</td>
+                </tr>
+                <tr>
+                    <th>GSTIN</th>
+                    <td>{{ employer.gstin }}</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>{{ employer.user.email }}</td>
+                </tr>
+                <tr>
+                    <th>Mobile</th>
+                    <td>{{ employer.mobile }}</td>
+                </tr>
+                <tr>
+                    <th>Website</th>
+                    <td><a href="{{ employer.website }}" target="_blank">{{ employer.website }}</a></td>
+                </tr>
+                <tr>
+                    <th>Headquarters</th>
+                    <td>{{ employer.headquarters }}</td>
+                </tr>
+                <tr>
+                    <th>LinkedIn</th>
+                    <td><a href="{{ employer.linkedn }}" target="_blank">{{ employer.linkedn }}</a></td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>{{ employer.street_address }}, {{ employer.district }}, {{ employer.state }} - {{ employer.pincode }}</td>
+                </tr>
+                <tr>
+                    <th>Submitted At</th>
+                    <td>{{ employer.submitted_at|date:"d M Y, h:i A" }}</td>
+                </tr>
+                <tr>
+                    <th>Approved At</th>
+                    <td>{{ employer.approved_at|date:"d M Y, h:i A" }}</td>
+                </tr>
+                <tr>
+                    <th>About</th>
+                    <td>{{ employer.about }}</td>
+                </tr>
+             </tbody>
+        </table>
+        </div>
+        <a href="{% url 'dashboard' %}" class="btn btn-success mt-2 row mx-auto">Back to Dashboard</a>
+    </div>
+</div>
+</div>
+{% endblock %}

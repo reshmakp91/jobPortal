@@ -1,0 +1,82 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f1f3f6;
+    }
+</style>
+
+<div class="container pt-4 mb-5" style="margin-top:50px">
+    {% for message in messages %}
+        <div class="h5 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">All Job Posts</h3>
+      <form method="get" action="{% url 'jobs' %}" class="form-inline">
+          <select name="q" class="form-control" onchange="this.form.submit()">
+              <option value="" {% if current_q == "" %}selected{% endif %}>All Jobs</option>
+              <option value="0" {% if current_q == "0" %}selected{% endif %}>Pending</option>
+              <option value="1" {% if current_q == "1" %}selected{% endif %}>Live</option>
+              <option value="2" {% if current_q == "2" %}selected{% endif %}>Closed</option>
+              <option value="3" {% if current_q == "3" %}selected{% endif %}>Rejected</option>
+          </select>
+      </form>
+  </div>
+
+  <div class="row" id="jobGrid">
+      {% for job in jobs %}
+      <div class="col-md-6 col-lg-4 mb-4 job-card">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h4 class="card-title text-info">{{ job.designation }}</h4>
+           
+            <h5 class="mb-2 text-danger d-lg-block d-none">{{ job.employer.company_name }}
+                {% if job.employer.verification_requested == 1 and job.employer.is_verified == 1 %}
+                    <span class="text-success h4 mb-0 mr-3 mb-3 h6" title="Verified company">
+                        <i class="fa fa-check-circle"></i>
+                    </span>
+                {% endif %}
+            </h5>
+            <h6 class="mb-2 text-danger d-block d-lg-none">{{ job.employer.company_name }}
+                {% if job.employer.verification_requested == 1 and job.employer.is_verified == 1 %}
+                    <span class="text-success h4 mb-0 mr-3 mb-3 h6" title="Verified company">
+                        <i class="fa fa-check-circle"></i>
+                    </span>
+                {% endif %}
+            </h6>
+            <hr class="bg-secondary">
+           
+            <p class="mb-1"><strong>Openings:</strong> {{ job.openings }}</p>
+            <p class="mb-1"><strong>Location:</strong> {{ job.employer.district }}</p>
+            <p class="mb-1"><strong>Applicants:</strong> {{ job.application_set.count }}</p>
+
+            {% if job.status == 1 %}
+              <p class="mb-1"><strong>Posted:</strong> {{ job.posting_date|date:"M d, Y" }}</p>
+              <p class="mb-1"><strong>Status:</strong><span class="badge badge-success ml-2">Live</span></p>
+            {% elif job.status == 0 %}
+              <p class="mb-1"><strong>Submitted:</strong> {{ job.submitted_at|date:"M d, Y" }}</p>
+              <p class="mb-1"><strong>Status:</strong><span class="badge badge-warning ml-2">Pending</span></p>
+            {% elif job.status == 2 %}
+                <p class="mb-1"><strong>Posted:</strong> {{ job.posting_date|date:"M d, Y" }}</p>
+                <p class="mb-1"><strong>Status:</strong><span class="badge badge-secondary ml-2">Closed</span></p>
+            {% elif job.status == 3 %}
+                <p class="mb-1"><strong>Submitted:</strong> {{ job.posting_date|date:"M d, Y" }}</p>
+                <p class="mb-1"><strong>Status:</strong><span class="badge badge-danger ml-2">Rejected</span></p>
+            {% endif %}
+          </div>
+          <div class="card-footer border-top-0 d-flex" style="background-color: rgb(233, 227, 227);">
+              <a href="{% url 'jobdetails' job.id %}" class="btn btn-outline-dark mr-2 mx-auto">View Job Details</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+  </div>
+
+  {% if not jobs %}
+      <div class="alert alert-info" style="max-width: 400px;">You have no job posts in this category.</div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+{% for message in messages %}
+        <div class="h6 text-danger text-center mt-5">{{ message }}</div>
+{% endfor %}
+
+<div class="container mt-4">
+    <h3 class="mb-4">Employer Profile Verification Requests
+        {% if emp_req != 0 %}
+            <sup>
+                <span class="badge badge-danger p-1 ml-auto">{{emp_req}}</span>
+            </sup>
+        {% else %}
+            <span class="badge badge-warning p-2 ml-auto align-middle" style="font-size: 14px;">No new requests</span>
+        {% endif %}
+    </h3>
+    
+
+  {% if employers %}
+    <div class="table-responsive shadow-sm">
+      <table class="table table-hover mb-0 table-striped table-bordered">
+        <thead class="text-light text-center" style="background-color: darkslategray;">
+          <tr>
+            <th>Sl no:</th>
+            <th>Company Name</th>
+            <th>Business Type</th>
+            <th>Company Email</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for emp in employers %}
+          <tr class="text-center">
+            <td class="align-middle">{{ forloop.counter }}</td>
+            <td class="align-middle">
+              <img src="{{emp.logo.url}}" class="img-fluid" style="width:50px;height: 50px;">
+              <a href="">{{emp.company_name}}</a>
+            </td>
+            <td class="align-middle">{{emp.company_type}}</td>
+            <td class="align-middle">{{emp.user.email}}</td>
+            <td class="align-middle">
+              {% if emp.is_verified == 0 %}
+                <a href="{% url 'approve_verification' emp.id %}" class="btn btn-info mb-2">Approve</a>
+                <a href="{% url 'disapprove_verification' emp.id %}" class="btn btn-danger mb-2">Disapprove</a>
+              {% elif emp.is_verified == 1 %}
+                <a href="" class="btn btn-success disabled">Approved</a>
+              {% elif emp.is_verified == 2 %}
+                <a href="" class="btn btn-danger disabled">Dispproved</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}          
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No employers awaiting approval.</div>
+  {% endif %}
+</div>
+
+<div class="container mt-5">
+    <h3 class="mb-4">Candidate Profile Verification Requests
+      {% if seek_req != 0 %}
+            <sup>
+                <span class="badge badge-danger p-1 ml-auto">{{seek_req}}</span>
+            </sup>
+        {% else %}
+            <span class="badge badge-warning p-2 ml-auto align-middle" style="font-size: 14px;">No new requests</span>
+        {% endif %}
+    </h3>
+
+  {% if candidates %}
+    <div class="table-responsive shadow-sm">
+      <table class="table table-hover mb-0 table-striped table-bordered">
+        <thead class="text-light text-center" style="background-color: darkslategray;">
+          <tr>
+            <th>Sl no:</th>
+            <th>Candidate Name</th>
+            <th>Experience Type</th>
+            <th>Email</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cand in candidates %}
+          <tr class="text-center">
+            <td class="align-middle">{{ forloop.counter }}</td>
+            <td class="align-middle">
+              {% if cand.profile_pic %}
+              <img src="{{cand.profile_pic.url}}" class="img-fluid" style="width:50px;height: 50px;">
+              {% endif %}
+              <a href="{% url 'candidate_profile' cand.id %}">{{cand.candidate.first_name}} {{cand.candidate.last_name}}</a>
+            </td>
+            <td class="align-middle">{{cand.experience_type}}</td>
+            <td class="align-middle">{{cand.candidate.email}}</td>
+            <td class="align-middle">
+              {% if cand.is_verified == 0 %}
+                <a href="{% url 'approve_candidate_verification' cand.id %}" class="btn btn-info mb-2">Approve</a>
+                <a href="{% url 'disapprove_candidate_verification' cand.id %}" class="btn btn-danger mb-2">Reject</a>
+              {% elif cand.is_verified == 1 %}
+                <a href="" class="btn btn-success disabled">Approved</a>
+              {% elif cand.is_verified == 2 %}
+                <a href="" class="btn btn-danger disabled">Dispproved</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}          
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No Candidates awaiting approval.</div>
+  {% endif %}
+</div>
+
+
+{% endblock %}

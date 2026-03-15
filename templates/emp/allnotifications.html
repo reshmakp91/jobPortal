@@ -1,0 +1,54 @@
+{% extends 'emp/base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    
+</style>
+
+<div class="container mb-5" style="margin-top: 120px;">
+    {% for message in messages %}
+            <div class="h5 alert alert-warning mx-auto text-center mt-4" style=" max-width: 500px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0 d-inline-flex align-items-center">
+                All Notifications
+                <span class="badge badge-warning ml-2">{{ notif_count }}</span>
+            </h4>
+        </div>
+
+        <div class="card-body p-0">
+            {% if notifs %}
+                <ul class="list-group list-group-flush">
+                    {% for notif in notifs %}
+                        <li class="list-group-item">
+                            <div class="row align-items-center py-1">
+                                <div class="col-12 col-md-7">{{ notif.message }}</div>
+                                <div class="col-6 col-md-3 text-md-center text-muted small">{{ notif.created_at|date:"M d, Y - h:i A" }}</div>
+                                <div class="col-6 col-md-2 text-md-right mt-2 mt-md-0">
+                                    {% if notif.is_read %}
+                                        <span class="badge badge-secondary">Read</span>
+                                    {% else %}
+                                        <form action="{% url 'mark_notification_read' notif.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <button class="btn btn-sm btn-outline-success">Mark read</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="p-4 text-center text-muted">
+                    <i class="fas fa-bell-slash fa-2x mb-2"></i>
+                    <p>No notifications available.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

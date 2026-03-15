@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <h3 class="mb-4">Candidates Approval Requests
+        {% if unapproved_seek != 0 %}
+            <sup>
+                <span class="badge badge-danger p-1 ml-auto">{{unapproved_seek}}</span>
+            </sup>
+        {% else %}
+            <span class="badge badge-warning p-2 ml-auto align-middle" style="font-size: 14px;">No new requests</span>
+        {% endif %}
+    </h3>
+    {% for message in messages %}
+        <div class="h6 text-danger text-center my-2">{{ message }}</div>
+    {% endfor %}
+
+  {% if seekers %}
+    <div class="table-responsive shadow-sm">
+      <table class="table table-hover mb-0 table-striped table-bordered">
+        <thead class="text-light text-center" style="background-color: darkslategray;">
+          <tr>
+            <th>Sl no:</th>
+            <th>Candidate Name</th>
+            <th>Experience Type</th>
+            <th>Email</th>
+            <th>Registered on</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for seek in seekers %}
+          <tr class="text-center">
+            <td class="align-middle">{{ forloop.counter }}</td>
+            <td class="align-middle">
+              <a href="">{{seek.candidate.first_name}} {{seek.candidate.last_name}}</a>
+            </td>
+            <td class="align-middle">{{ seek.experience_type }}</td>
+            <td class="align-middle">{{seek.candidate.email}}</td>
+            <td class="align-middle">{{ seek.submitted_at|date:"d M Y, h:i A" }}</td>
+            <td class="align-middle">
+              {% if seek.candidate.status == 0 %}
+                <a href="{% url 'approve' seek.candidate.id %}" class="btn btn-info">Approve</a>
+                <a href="{% url 'disapprove' seek.candidate.id %}" class="btn btn-danger">Reject</a>
+              {% else %}
+                <a href="" class="btn btn-success disabled">Approved</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}          
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No candidates awaiting approval.</div>
+  {% endif %}
+</div>
+
+
+
+
+{% endblock %}

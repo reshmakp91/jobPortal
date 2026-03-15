@@ -1,0 +1,154 @@
+{% extends 'emp/base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    .edit {
+        background: url("{% static 'images/edit_emp.jpg' %}");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+</style>
+<div class="edit pb-5" style="padding-top: 120px;">
+    <div class="container-fluid" style="max-width: 1100px;">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-lg border-0 p-4" style="background-color: rgb(255, 247, 236);">
+                <h2 class="mb-2">Edit Details</h2>
+                {% for msg in messages %}
+                    <div class="h5 my-3 text-danger">{{ msg }}</div>
+                {% endfor %}
+                <hr class="bg-dark">
+                <form method="POST" action="{% url 'edit_emp' employer.id %}" enctype="multipart/form-data" class="p-1">
+                    {% csrf_token %}
+                    <div class="row content p-2">
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group col-lg-8">
+                                    <label for="company_name" class="h6 form-label">Company Name</label>
+                                    <input type="text" name="company_name" id="company_name" class="form-control" required value="{{employer.company_name}}">
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <label for="founded_year" class="h6 form-label">Founded Year</label>
+                                    <input type="number" name="founded_year" id="founded_year" class="form-control" min="1800" max="2100" required value="{{employer.founded_year}}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div clss="form-group col-lg-5">
+                                    <img src="{{employer.logo.url}}" class="rounded-circle ml-3" style="width:70px;height: 70px;">
+                                </div>
+                                <div class="form-group col-lg-7 ml-3">
+                                    <label for="logo" class="h6 form-label">Company Logo</label>
+                                    <input type="file" accept="images/" name="logo" id="logo" class="form-control-file" >
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="form-group col-12">
+                                    <label for="about" class="h6 form-label">About</label>
+                                    <textarea type="text" name="about" id="about" class="form-control" required style="height: 80px;">{{employer.about}}</textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-7">
+                                    <label for="company_type" class="h6 form-label">Company type</label>
+                                    <select name="company_type" id="company_type" class="form-control" required>
+                                        <option value="" disabled selected>Choose type</option>
+                                        {% for value, label in COMPANY_CATEGORIES %}
+                                            <option value="{{ value }}" {% if employer.company_type == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-group col-lg-5">
+                                    <label for="employee_count" class="h6 form-label">Employees Count</label>
+                                    <input type="number" name="employee_count" id="employee_count" class="form-control" required value="{{employer.employee_count}}">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="gstin" class="h6 form-label">GSTIN / Company Registration No.</label>
+                                    <input type="text" name="gstin" id="gstin" class="form-control" value="{{employer.gstin}}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="linkedn" class="h6 form-label">LinkedIn Profile</label>
+                                    <input type="url" name="linkedn" id="linkedn" class="form-control" value="{{employer.linkedn}}" >
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="email" class="h6 form-label">Email</label>
+                                    <input type="email" name="email" id="email" class="form-control" required value="{{employer.user.email}}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-6">
+                                    <label for="username" class="h6 form-label">Username</label>
+                                    <input type="text" name="username" id="gsusernamein" class="form-control" value="{{employer.user.username}}">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label for="mobile" class="h6 form-label">Contact Number</label>
+                                    <input type="text" name="mobile" id="mobile" class="form-control" required value="{{employer.mobile}}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="addr" class="h6 form-label">Street Address</label>
+                                    <textarea type="text" name="addr" id="addr" class="form-control" style="height: 80px;" required>{{employer.street_address}}</textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-4">
+                                    <label for="district" class="h6 form-label">District</label>
+                                    <input type="text" name="district" id="district" class="form-control" required value="{{employer.district}}">
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <label for="state" class="h6 form-label">State</label>
+                                    <input type="text" name="state" id="state" class="form-control" required value="{{employer.state}}">
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <label for="pincode" class="h6 form-label">Pincode</label>
+                                    <input type="text" name="pincode" id="pincode" class="form-control" required value="{{employer.pincode}}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-6">
+                                    <label for="head" class="h6 form-label">Headquarters</label>
+                                    <input type="text" name="head" id="head" class="form-control" required value="{{employer.headquarters}}">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label for="domain" class="h6 form-label">Domain</label>
+                                    <select name="domain" id="domain" class="form-control" required>
+                                        <option value="" selected>Choose domain</option>
+                                        {% for value, label in BUSINESS_DOMAINS %}
+                                            <option value="{{ value }}" {% if employer.domain == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-12">
+                                    <label for="website" class="h6 form-label">Website</label>
+                                    <input type="url" name="website" id="website" class="form-control" value="{{employer.website}}">
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <input type="hidden" class="form-control"  name="user_type" value="2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button type="submit" class="btn btn-dark btn-lg w-25 mx-auto d-lg-block d-none">Save Changes</button>
+                        <button type="submit" class="btn btn-dark mx-auto d-block d-lg-none">Save Changes</button>
+                    </div>
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'emp/base.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mb-5" style="margin-top: 120px;">
+    {% for message in messages %}
+        <div class="h6 text-danger text-center my-5">{{ message }}</div>
+    {% endfor %}
+    
+    <h2 class="mb-4">Employer Dashboard</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white text-center shadow">
+                <div class="card-body">
+                    <h5>Total Posted Jobs</h5>
+                    <h2>{{ total_posted_jobs }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white text-center shadow">
+                <div class="card-body">
+                    <h5>Total Applicants</h5>
+                    <h2>{{ total_applicants }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white text-center shadow">
+                <div class="card-body">
+                    <h5>Total Sheduled Interviews</h5>
+                    <h2>{{ total_scheduled }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mt-5">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">📌 General Duties & Rules for Employers</h5>
+    </div>
+    <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+                <strong>✔ Post Accurate Job Listings:</strong> Ensure all job postings are detailed, clear, and truthful.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ Respect Candidate Privacy:</strong> Handle personal information of candidates with strict confidentiality.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ Avoid Discrimination:</strong> Follow fair hiring practices regardless of gender, age, caste, religion, or background.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ Update Job Status:</strong> Close or update job listings once positions are filled or requirements change.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ Timely Communication:</strong> Respond promptly to candidate applications and schedule interviews without delays.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ No Solicitation or Fake Jobs:</strong> Refrain from posting misleading or promotional job ads.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ Maintain Professionalism:</strong> Treat all interactions with job seekers respectfully and professionally.
+            </li>
+            <li class="list-group-item">
+                <strong>✔ Report Technical Issues:</strong> Contact support immediately in case of any system error or suspicious activity.
+            </li>
+        </ul>
+        <div class="alert alert-warning mt-3 mb-0">
+            <strong>⚠ Violating these rules may result in profile suspension or removal from the platform.</strong>
+        </div>
+    </div>
+</div>
+
+</div>
+
+{% endblock %}
